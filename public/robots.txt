@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pag-criscorrea.vercel.app/sitemap.xml
+Sitemap: https://www.criscorreadigital.com.ar/sitemap.xml

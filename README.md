@@ -15,7 +15,7 @@ Sitio web profesional para **Cris Correa**: Consultoría de Ecommerce, Comercio 
    - Actualizar `SITE_CONFIG.contact` (`email`, `whatsappNumber`, `instagramUrl`, `linkedinUrl`, `formEndpoint`).
    - Agregar o editar casos en `PROJECTS_PORTFOLIO` y publicaciones en `KNOWLEDGE_POSTS`.
 2. **Dominio y SEO al publicar**:
-   - Reemplazar `https://criscorrea.com.ar/` por tu dominio final (o URL de Vercel/Netlify) en [`index.html`](index.html), [`public/robots.txt`](public/robots.txt) y [`public/sitemap.xml`](public/sitemap.xml).
+   - El dominio oficial es `https://www.criscorreadigital.com.ar/`. Si cambia, reemplazarlo en [`index.html`](index.html), [`public/robots.txt`](public/robots.txt) y [`public/sitemap.xml`](public/sitemap.xml).
    - Registrar el sitio y enviar `/sitemap.xml` en Google Search Console.
 
 ## Comandos

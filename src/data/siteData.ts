@@ -46,7 +46,7 @@ export interface CaseStudy {
 export const SITE_CONFIG = {
   brandName: 'Cris Correa',
   fullName: 'Cristian Correa',
-  liveUrl: 'https://pag-criscorrea.vercel.app',
+  liveUrl: 'https://www.criscorreadigital.com.ar',
   category: 'Desarrollo Comercial Digital',
   specialization: 'Transformación y eficiencia de negocios digitales',
   /** Categoría propia que Cris Correa representa. */
