@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "pag-criscorrea.vercel.app" }],
+      "destination": "https://www.criscorreadigital.com.ar/$1",
+      "permanent": true
+    }
+  ]
+}
