@@ -15,7 +15,7 @@ export function Reveal({ children, className = '' }: RevealProps) {
 
     const checkVisible = () => {
       const rect = el.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.96 && rect.bottom >= 0) {
+      if (rect.top <= window.innerHeight * 0.98) {
         setVisible(true);
         return true;
       }

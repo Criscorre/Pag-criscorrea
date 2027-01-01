@@ -1,30 +1,28 @@
 import { useState, type FormEvent } from 'react';
-import {
-  ArrowUpRight,
-  CheckCircle2,
-  Mail,
-  Send,
-} from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Mail, Send } from 'lucide-react';
+import { CONTACT_CONTENT, SITE_CONFIG } from '../data/siteData';
+import { trackConversionEvent } from '../utils/analytics';
 import { InstagramIcon, LinkedinIcon, WhatsAppIcon } from './SocialIcons';
-import { SITE_CONFIG } from '../data/siteData';
 import { Reveal } from './Reveal';
 
-interface FormState {
+interface DiagnosticFormState {
   name: string;
-  email: string;
   company: string;
-  message: string;
+  website: string;
+  challenge: string;
+  contactInfo: string;
 }
 
-const INITIAL_FORM: FormState = {
+const INITIAL_FORM: DiagnosticFormState = {
   name: '',
-  email: '',
   company: '',
-  message: '',
+  website: '',
+  challenge: '',
+  contactInfo: '',
 };
 
 export function ContactSection() {
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [form, setForm] = useState<DiagnosticFormState>(INITIAL_FORM);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -34,16 +32,17 @@ export function ContactSection() {
   )}`;
 
   const buildMailtoHref = () => {
-    const subject = `Contacto web — ${form.name || 'Consulta'}${
+    const subject = `Solicitud de diagnóstico — ${form.name || 'Ecommerce'}${
       form.company ? ` (${form.company})` : ''
     }`;
     const body = [
       `Nombre: ${form.name}`,
-      `Email: ${form.email}`,
-      `Empresa / Proyecto: ${form.company || 'No especificada'}`,
+      `Empresa o negocio: ${form.company}`,
+      `Sitio web o ecommerce: ${form.website || 'No informado'}`,
+      `Email o WhatsApp: ${form.contactInfo}`,
       '',
-      'Mensaje:',
-      form.message,
+      'Principal desafío:',
+      form.challenge,
     ].join('\n');
     return `mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent(
       subject,
@@ -54,13 +53,15 @@ export function ContactSection() {
     event.preventDefault();
     setErrorMsg(null);
 
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
-      setErrorMsg('Por favor completá tu nombre, email y mensaje.');
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      setErrorMsg('Por favor ingresá un email válido para poder responderte.');
+    if (
+      !form.name.trim() ||
+      !form.company.trim() ||
+      !form.challenge.trim() ||
+      !form.contactInfo.trim()
+    ) {
+      setErrorMsg(
+        'Por favor completá tu nombre, empresa o negocio, principal desafío y email o WhatsApp.',
+      );
       return;
     }
 
@@ -73,16 +74,23 @@ export function ContactSection() {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
-            ...form,
-            _subject: `Nueva consulta web — ${form.name.trim()}`,
+            nombre: form.name.trim(),
+            empresa: form.company.trim(),
+            sitio_web: form.website.trim() || 'No informado',
+            principal_desafio: form.challenge.trim(),
+            email_o_whatsapp: form.contactInfo.trim(),
+            _subject: `Solicitud de diagnóstico — ${form.name.trim()} (${form.company.trim()})`,
           }),
         });
         if (!res.ok) throw new Error('Error al enviar');
+        trackConversionEvent('diagnostic_form_submitted', {
+          company: form.company.trim(),
+        });
         setSubmitted(true);
         setForm(INITIAL_FORM);
       } catch {
         setErrorMsg(
-          'No se pudo enviar automáticamente. Podés escribir directo por email o WhatsApp.',
+          'No se pudo enviar automáticamente. Podés escribir directo por WhatsApp o por correo.',
         );
       } finally {
         setSubmitting(false);
@@ -100,20 +108,14 @@ export function ContactSection() {
         <Reveal>
           <div className="contact-grid">
             <div>
-              <span className="section-eyebrow dark">Contacto</span>
+              <span className="section-eyebrow dark">{CONTACT_CONTENT.eyebrow}</span>
 
               <h2 className="section-title" style={{ marginBottom: 18 }}>
-                ¿Tenés un proceso que necesitás mejorar?
+                {CONTACT_CONTENT.title}
               </h2>
 
-              <p className="section-lead" style={{ color: '#e2ebf3', marginBottom: 14 }}>
-                {SITE_CONFIG.valueProposition}
-              </p>
-
-              <p className="section-lead" style={{ color: '#b4c2d0', marginBottom: 28, fontSize: '0.97rem' }}>
-                Cada negocio tiene oportunidades que todavía no está aprovechando. Si querés mejorar
-                tus procesos, desarrollar tu canal digital o incorporar tecnología a tu operación,
-                podemos conversar.
+              <p className="section-lead" style={{ color: '#dbe5ec', marginBottom: 28 }}>
+                {CONTACT_CONTENT.lead}
               </p>
 
               <a
@@ -121,30 +123,13 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-cyan"
+                onClick={() => trackConversionEvent('whatsapp_cta_click')}
               >
                 <WhatsAppIcon size={18} color="#111E26" />
                 <span>Escribir por WhatsApp</span>
               </a>
 
               <div className="contact-channels" aria-label="Canales de contacto directos">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="channel-card"
-                >
-                  <div className="channel-left">
-                    <span className="channel-icon-badge" aria-hidden="true">
-                      <WhatsAppIcon size={18} color="#DBFE01" />
-                    </span>
-                    <div>
-                      <div className="channel-label">WhatsApp</div>
-                      <div className="channel-value">{SITE_CONFIG.contact.whatsappDisplay}</div>
-                    </div>
-                  </div>
-                  <ArrowUpRight size={16} color="#8c9aa8" />
-                </a>
-
                 <a
                   href={`mailto:${SITE_CONFIG.contact.email}`}
                   className="channel-card"
@@ -154,7 +139,7 @@ export function ContactSection() {
                       <Mail size={18} color="#DBFE01" />
                     </span>
                     <div>
-                      <div className="channel-label">Email profesional</div>
+                      <div className="channel-label">Email</div>
                       <div className="channel-value">{SITE_CONFIG.contact.email}</div>
                     </div>
                   </div>
@@ -200,11 +185,11 @@ export function ContactSection() {
             </div>
 
             <div className="contact-form-card">
-              <h3 style={{ fontSize: '1.35rem', fontWeight: 600, marginBottom: 6 }}>
-                Enviame tu consulta
+              <h3 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: 6 }}>
+                Diagnóstico inicial
               </h3>
               <p style={{ fontSize: '0.9rem', color: '#a8b7c6', marginBottom: 22 }}>
-                Contame sobre tu proyecto, canal digital o proceso y te respondo a la brevedad.
+                Completá estos datos y revisamos dónde están las principales oportunidades de mejora.
               </p>
 
               <form onSubmit={handleSubmit} className="form-grid" noValidate>
@@ -225,46 +210,63 @@ export function ContactSection() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-email" className="form-label">
-                      Email *
+                    <label htmlFor="contact-company" className="form-label">
+                      Empresa o negocio *
                     </label>
                     <input
-                      id="contact-email"
-                      type="email"
+                      id="contact-company"
+                      type="text"
                       required
                       className="form-input"
-                      placeholder="nombre@empresa.com"
-                      value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      placeholder="Nombre de tu marca o empresa"
+                      value={form.company}
+                      onChange={(e) => setForm({ ...form, company: e.target.value })}
+                    />
+                  </div>
+                </div>
+
+                <div className="form-row-2">
+                  <div>
+                    <label htmlFor="contact-website" className="form-label">
+                      Sitio web o ecommerce
+                    </label>
+                    <input
+                      id="contact-website"
+                      type="text"
+                      className="form-input"
+                      placeholder="https://tutienda.com"
+                      value={form.website}
+                      onChange={(e) => setForm({ ...form, website: e.target.value })}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-info" className="form-label">
+                      Email o WhatsApp *
+                    </label>
+                    <input
+                      id="contact-info"
+                      type="text"
+                      required
+                      className="form-input"
+                      placeholder="tu@email.com o 11 5555-5555"
+                      value={form.contactInfo}
+                      onChange={(e) => setForm({ ...form, contactInfo: e.target.value })}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="contact-company" className="form-label">
-                    Empresa o proyecto
-                  </label>
-                  <input
-                    id="contact-company"
-                    type="text"
-                    className="form-input"
-                    placeholder="Nombre de tu empresa o emprendimiento"
-                    value={form.company}
-                    onChange={(e) => setForm({ ...form, company: e.target.value })}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-message" className="form-label">
-                    Mensaje *
+                  <label htmlFor="contact-challenge" className="form-label">
+                    Principal desafío *
                   </label>
                   <textarea
-                    id="contact-message"
+                    id="contact-challenge"
                     required
                     className="form-textarea"
-                    placeholder="Contame brevemente qué proceso, canal digital o desafío querés trabajar."
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    placeholder="Contame qué te está frenando hoy: procesos manuales, canales desconectados, catálogo, indicadores..."
+                    value={form.challenge}
+                    onChange={(e) => setForm({ ...form, challenge: e.target.value })}
                   />
                 </div>
 
@@ -278,16 +280,10 @@ export function ContactSection() {
                   <div className="form-feedback" role="status">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <CheckCircle2 size={18} color="#DBFE01" />
-                      <strong>
-                        {SITE_CONFIG.contact.formEndpoint
-                          ? '¡Consulta enviada correctamente!'
-                          : 'Consulta preparada correctamente.'}
-                      </strong>
+                      <strong>¡Solicitud de diagnóstico enviada!</strong>
                     </div>
                     <p style={{ color: '#d0d8e0', fontSize: '0.85rem' }}>
-                      {SITE_CONFIG.contact.formEndpoint
-                        ? 'Gracias por escribir. Recibí tu mensaje y te respondo a la brevedad.'
-                        : `Si no se abrió tu aplicación de correo, podés enviar el mensaje directo por WhatsApp o escribir a ${SITE_CONFIG.contact.email}.`}
+                      Gracias por escribir. Recibí tus datos y me contacto a la brevedad para analizar tu operación.
                     </p>
                   </div>
                 )}
@@ -299,7 +295,7 @@ export function ContactSection() {
                   style={{ width: '100%' }}
                 >
                   <Send size={16} />
-                  <span>{submitting ? 'Enviando...' : 'Enviar consulta'}</span>
+                  <span>{submitting ? 'Enviando solicitud...' : CONTACT_CONTENT.submitLabel}</span>
                 </button>
               </form>
             </div>

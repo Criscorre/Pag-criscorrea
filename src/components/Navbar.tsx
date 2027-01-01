@@ -4,7 +4,7 @@ import { NAV_LINKS, SITE_CONFIG } from '../data/siteData';
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>('inicio');
+  const [activeId, setActiveId] = useState<string>('problema');
 
   useEffect(() => {
     const sections = NAV_LINKS.map((link) => document.getElementById(link.id)).filter(
@@ -40,7 +40,11 @@ export function Navbar() {
     <header className="navbar">
       <div className="container navbar-inner">
         <a href="#inicio" className="brand-mark" aria-label={`${SITE_CONFIG.brandName} — Inicio`}>
-          <span className="brand-name">{SITE_CONFIG.brandName}</span>
+          <img
+            src="/logo-cris-correa.png"
+            alt={SITE_CONFIG.brandName}
+            className="brand-logo-img"
+          />
         </a>
 
         <nav className="nav-links" aria-label="Navegación principal">
@@ -57,7 +61,7 @@ export function Navbar() {
 
         <div className="nav-actions">
           <a href="#contacto" className="nav-cta-btn">
-            Hablemos
+            Solicitar diagnóstico
           </a>
 
           <button

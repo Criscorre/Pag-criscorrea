@@ -1,7 +1,8 @@
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { HERO_CONTENT, SITE_CONFIG } from '../data/siteData';
+import { trackConversionEvent } from '../utils/analytics';
 import { CyanPulseCanvas } from './CyanPulseCanvas';
-import { HeroShowcase } from './HeroShowcase';
+import { HeroOperationsVisual } from './HeroOperationsVisual';
 
 export function HeroSection() {
   return (
@@ -18,16 +19,20 @@ export function HeroSection() {
             <p className="hero-subtitle">{HERO_CONTENT.subtitle}</p>
 
             <div className="hero-value-box">
-              <span className="hero-value-label">Propuesta de valor</span>
-              <p className="hero-value-text">{SITE_CONFIG.valueProposition}</p>
+              <span className="hero-value-label">{HERO_CONTENT.valueLabel}</span>
+              <p className="hero-value-text">{SITE_CONFIG.centralIdea}</p>
             </div>
 
             <div className="hero-actions">
-              <a href="#contacto" className="btn btn-cyan">
+              <a
+                href="#contacto"
+                className="btn btn-cyan"
+                onClick={() => trackConversionEvent('cta_hero_optimize_click')}
+              >
                 <span>{HERO_CONTENT.primaryCta}</span>
                 <ArrowRight size={17} />
               </a>
-              <a href="#experiencia" className="btn btn-outline-dark">
+              <a href="#metodologia" className="btn btn-outline-dark">
                 <span>{HERO_CONTENT.secondaryCta}</span>
                 <ArrowDownRight size={17} />
               </a>
@@ -35,7 +40,7 @@ export function HeroSection() {
           </div>
 
           <div>
-            <HeroShowcase />
+            <HeroOperationsVisual />
           </div>
         </div>
       </div>

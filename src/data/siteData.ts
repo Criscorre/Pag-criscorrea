@@ -1,71 +1,16 @@
-export type ProjectCategory =
-  | 'Ecommerce'
-  | 'Automatizaciones'
-  | 'Dashboards y análisis'
-  | 'Inteligencia artificial'
-  | 'Personales y colaborativos';
-
-export type ProjectVisualType =
-  | 'storefront'
-  | 'dashboard'
-  | 'automation'
-  | 'assistant'
-  | 'webapp'
-  | 'marketplace';
-
-export type ContentTopic =
-  | 'Ecommerce'
-  | 'Transformación digital'
-  | 'Operaciones'
-  | 'Inteligencia artificial'
-  | 'Automatización'
-  | 'Desarrollo profesional';
-
-export interface ProjectMetrics {
-  investment: string;
-  sales: string;
-  roas: string;
-  period?: string;
-}
-
-export interface ProjectItem {
-  id: string;
-  category: ProjectCategory;
-  visualType: ProjectVisualType;
-  clientType: string;
-  name: string;
-  problem: string;
-  solution: string;
-  tools: string[];
-  result: string;
-  highlights: string[];
-  metrics?: ProjectMetrics;
-}
-
-export interface ContentPost {
-  id: string;
-  platform: 'LinkedIn' | 'Instagram';
-  topic: ContentTopic;
-  title: string;
-  excerpt: string;
-  url: string;
-  formatLabel: string;
-}
-
-export interface ExperienceItem {
-  id: string;
-  company: string;
-  period: string;
-  roleLabel: string;
-  description: string;
-  current?: boolean;
-}
-
-export interface PillarItem {
+export interface ProblemItem {
   number: string;
   title: string;
+  detail: string;
+  /** Oportunidad de mejora que se abre al resolver el problema. */
+  opportunity: string;
+}
+
+export interface ValuePillar {
+  number: string;
+  id: 'diagnostico' | 'eficiencia' | 'inteligencia' | 'transformacion';
+  title: string;
   description: string;
-  topics: string[];
 }
 
 export interface MethodologyStage {
@@ -74,408 +19,306 @@ export interface MethodologyStage {
   description: string;
 }
 
+export interface ServiceLine {
+  code: string;
+  title: string;
+  summary: string;
+  solves: string;
+  includes: string[];
+  outcome: string;
+}
+
+/**
+ * Caso real de trabajo. Completar solo con casos verificables.
+ * Mientras CASES_CONTENT.cases esté vacío, la sección y su link del menú no se muestran.
+ */
+export interface CaseStudy {
+  /** Rubro o tipo de negocio (puede ser anónimo, ej. "Retail de indumentaria"). */
+  sector: string;
+  /** Qué estaba frenando al negocio. */
+  challenge: string;
+  /** Qué se hizo, en términos del método. */
+  intervention: string;
+  /** Resultado concreto, idealmente con un indicador. */
+  result: string;
+}
+
 export const SITE_CONFIG = {
   brandName: 'Cris Correa',
-  positioning:
-    'Ecommerce · Desarrollo Comercial Digital · Operaciones · Datos · Tecnología',
-  centralConcept:
-    'Entender el negocio. Detectar oportunidades. Transformar procesos.',
+  fullName: 'Cristian Correa',
+  liveUrl: 'https://pag-criscorrea.vercel.app',
+  category: 'Desarrollo Comercial Digital',
+  specialization: 'Transformación y eficiencia de negocios digitales',
+  /** Categoría propia que Cris Correa representa. */
+  signatureCategory: 'Ecommerce Efficiency',
+  /** Metodología propia: el corazón de la propuesta. */
+  methodologyName: 'CC Ecommerce Efficiency',
+  positioning: 'Cara visible de Ecommerce Efficiency',
+  centralIdea:
+    'Entiendo tu negocio, identifico qué está frenando su crecimiento y te ayudo a transformarlo.',
+  guidingConcept:
+    'Digitalizar es el comienzo. Transformar cómo funciona tu negocio es el verdadero desafío.',
   valueProposition:
-    'Ayudo a profesionales, emprendedores y empresas a mejorar sus procesos, desarrollar sus canales digitales y aprovechar la tecnología para crecer.',
-  yearRange: '2026 — 2027',
+    'Conectamos estrategia comercial, operaciones y tecnología para transformar la manera en que los negocios venden, gestionan y crecen.',
   locationLabel: 'Argentina',
+  portrait: {
+    src: '/images/cristian-correa.jpg',
+    alt: 'Cristian Correa — Consultor en Desarrollo Comercial Digital y Operaciones Ecommerce',
+    caption: 'Cristian Correa · Desarrollo Comercial Digital',
+    slotNote: 'Espacio reservado para fotografía profesional personal (public/images/cristian-correa.jpg).',
+  },
   contact: {
     email: 'Cristianlocu1995@gmail.com',
     whatsappNumber: '5491156913265',
     whatsappDisplay: '+54 9 11 5691-3265',
     whatsappPrefill:
-      'Hola Cris, vi tu web y me gustaría conversar sobre un proyecto o mejora de procesos.',
+      'Hola Cristian, vi tu web y quiero solicitar un diagnóstico para optimizar mi ecommerce.',
     instagramUrl: 'https://www.instagram.com/criscorrea.ok/',
     instagramHandle: '@criscorrea.ok',
     linkedinUrl: 'https://www.linkedin.com/in/cristian-correa-48520a184',
     linkedinHandle: 'linkedin.com/in/cristian-correa-48520a184',
     formEndpoint: 'https://formspree.io/f/xvkrkpeq',
   },
+  /**
+   * Completar únicamente con tus IDs reales de Google Analytics 4 (ej. 'G-XXXXXXXXXX')
+   * y Meta Pixel (ej. '123456789012345'). Mientras queden vacíos no se inyectan scripts.
+   */
+  analytics: {
+    gaMeasurementId: '',
+    metaPixelId: '',
+  },
 };
 
-export const NAV_LINKS = [
-  { label: 'Inicio', href: '#inicio', id: 'inicio' },
+export const CASES_CONTENT = {
+  eyebrow: 'Casos y resultados',
+  title: 'Transformaciones medidas, no promesas',
+  lead: 'Cada caso sigue el mismo recorrido del método: qué frenaba al negocio, qué se transformó y qué cambió en los indicadores.',
+  /** Agregar acá casos reales. Vacío = sección oculta. */
+  cases: [] as CaseStudy[],
+};
+
+const NAV_LINKS_ALL = [
+  { label: 'El problema', href: '#problema', id: 'problema' },
+  { label: 'Ecommerce Efficiency', href: '#propuesta', id: 'propuesta' },
+  { label: 'Método', href: '#metodologia', id: 'metodologia' },
+  { label: 'Cómo trabajamos', href: '#servicios', id: 'servicios' },
+  { label: 'Casos', href: '#casos', id: 'casos' },
   { label: 'Sobre mí', href: '#sobre-mi', id: 'sobre-mi' },
-  { label: 'Experiencia', href: '#experiencia', id: 'experiencia' },
-  { label: 'Áreas de trabajo', href: '#areas-de-trabajo', id: 'areas-de-trabajo' },
-  { label: 'Proyectos', href: '#proyectos', id: 'proyectos' },
   { label: 'Contacto', href: '#contacto', id: 'contacto' },
 ];
 
+export const NAV_LINKS = NAV_LINKS_ALL.filter(
+  (link) => link.id !== 'casos' || CASES_CONTENT.cases.length > 0,
+);
+
 export const HERO_CONTENT = {
-  eyebrow: 'Consultoría Ecommerce · Tiendanube · Páginas Web · Datos',
-  title: 'Transformo procesos. Desarrollo oportunidades.',
-  subtitle:
-    'Consultoría en comercio electrónico y ecommerce, armado de páginas web y tiendas online en Tiendanube, operaciones y datos aplicados al crecimiento real de tu negocio.',
-  primaryCta: 'Hablemos de tu proyecto',
-  secondaryCta: 'Conocé mi experiencia',
+  eyebrow: 'CRIS CORREA · DESARROLLO COMERCIAL DIGITAL',
+  title: 'Tu negocio digital puede funcionar mejor',
+  subtitle: SITE_CONFIG.valueProposition,
+  valueLabel: SITE_CONFIG.signatureCategory,
+  primaryCta: 'Quiero diagnosticar mi negocio',
+  secondaryCta: `Conocé el método ${SITE_CONFIG.methodologyName}`,
+};
+
+export const PROBLEM_CONTENT = {
+  eyebrow: 'Empecemos por el problema',
+  title: '¿Qué está frenando el crecimiento de tu negocio?',
+  lead: 'No importa qué herramienta o servicio contratar. Importa entender dónde se traba tu negocio hoy. Cuando el canal digital crece sin estructura, cada venta nueva multiplica el desgaste.',
+  cta: 'Quiero detectar qué frena mi negocio',
+  items: [
+    {
+      number: '01',
+      title: 'Procesos manuales y tareas repetitivas',
+      detail: 'Equipos resolviendo a mano controles, planillas, cargas y seguimientos que consumen horas clave cada semana.',
+      opportunity: 'Liberar horas del equipo para vender y atender mejor.',
+    },
+    {
+      number: '02',
+      title: 'Canales comerciales desconectados',
+      detail: 'Tienda online, marketplaces y operación diaria trabajando por separado, sin coordinación comercial ni operativa.',
+      opportunity: 'Una sola operación que sostiene todos los canales.',
+    },
+    {
+      number: '03',
+      title: 'Decisiones sin indicadores',
+      detail: 'Datos dispersos que impiden ver con claridad dónde se gana, dónde se pierde tiempo y qué acciones priorizar.',
+      opportunity: 'Decidir con información clara y prioridades definidas.',
+    },
+    {
+      number: '04',
+      title: 'Catálogo y disponibilidad desordenados',
+      detail: 'Publicaciones incompletas, desfasajes de stock y criterios desordenados que frenan la conversión del cliente.',
+      opportunity: 'Un catálogo confiable que convierte más.',
+    },
+    {
+      number: '05',
+      title: 'Operaciones que no escalan',
+      detail: 'Circuitos que funcionan con bajo volumen, pero colapsan en fechas comerciales o ante un aumento de demanda.',
+      opportunity: 'Crecer en volumen sin crecer en caos.',
+    },
+    {
+      number: '06',
+      title: 'Experiencias de compra inconsistentes',
+      detail: 'Fricciones desde que el usuario navega el catálogo hasta que recibe su pedido, afectando la recompra.',
+      opportunity: 'Clientes que vuelven a comprar.',
+    },
+  ] as ProblemItem[],
+};
+
+export const VALUE_CONTENT = {
+  eyebrow: 'Una categoría propia',
+  title: 'No es otra consultora de ecommerce. Es Ecommerce Efficiency.',
+  lead: 'No vendemos servicios sueltos. Diagnosticamos el negocio completo y transformamos cómo funciona, integrando estrategia, operación, datos y tecnología en una sola propuesta.',
+  contrast: {
+    before: {
+      label: 'Enfoque tradicional',
+      title: 'Servicios sueltos',
+      items: ['Diseño web', 'Marketing digital', 'Automatizaciones', 'Dashboards', 'Gestión de ecommerce'],
+      note: 'Cada pieza por separado. El negocio sigue funcionando igual.',
+    },
+    after: {
+      label: 'Ecommerce Efficiency',
+      title: 'Transformación integral del negocio',
+      statement: 'Entender el negocio, detectar qué frena su crecimiento y transformar cómo vende, gestiona y crece.',
+    },
+  },
+  solutionsTitle: 'Cuatro áreas, una sola transformación',
+  pillars: [
+    {
+      number: '01',
+      id: 'diagnostico',
+      title: 'Diagnóstico',
+      description:
+        'Entender cómo funciona hoy el negocio y detectar las oportunidades con mayor impacto comercial y operativo.',
+    },
+    {
+      number: '02',
+      id: 'eficiencia',
+      title: 'Eficiencia',
+      description:
+        'Optimizar los procesos comerciales y operativos para lograr circuitos ordenados, predecibles y escalables.',
+    },
+    {
+      number: '03',
+      id: 'inteligencia',
+      title: 'Inteligencia',
+      description:
+        'Transformar los datos del negocio en indicadores claros y decisiones concretas.',
+    },
+    {
+      number: '04',
+      id: 'transformacion',
+      title: 'Transformación',
+      description:
+        'Integrar tecnología, automatización e inteligencia artificial con un propósito operativo real.',
+    },
+  ] as ValuePillar[],
+  cta: '¿Querés saber qué área necesita tu negocio primero?',
+  ctaButton: 'Quiero un diagnóstico',
+};
+
+export const METHODOLOGY_CONTENT = {
+  eyebrow: 'El corazón de la propuesta',
+  brandCode: 'CC | ECOMMERCE EFFICIENCY',
+  title: 'Un método propio para diagnosticar, optimizar, implementar y medir',
+  lead: `${SITE_CONFIG.methodologyName} es el sistema con el que abordo cada negocio: primero entender cómo funciona, después transformar lo que lo frena y, finalmente, medir que el cambio se sostenga.`,
+  stages: [
+    {
+      number: '01',
+      title: 'Diagnosticar',
+      description: 'Entender cómo funciona hoy el negocio y detectar qué frena su crecimiento.',
+    },
+    {
+      number: '02',
+      title: 'Optimizar',
+      description: 'Rediseñar procesos comerciales y operativos con foco en el mayor impacto.',
+    },
+    {
+      number: '03',
+      title: 'Implementar',
+      description: 'Llevar las mejoras a la operación real: equipo, canales, datos y tecnología.',
+    },
+    {
+      number: '04',
+      title: 'Medir',
+      description: 'Evaluar indicadores, ajustar y acompañar la evolución del negocio.',
+    },
+  ] as MethodologyStage[],
+  cta: 'Ver cómo podemos trabajar juntos',
+};
+
+export const SERVICES_CONTENT = {
+  eyebrow: 'Cómo trabajamos juntos',
+  title: 'Tres formas de aplicar el método a tu negocio',
+  lead: 'Sin paquetes cerrados ni servicios genéricos: elegimos el punto de entrada según el momento del negocio.',
+  lines: [
+    {
+      code: 'A',
+      title: 'Diagnóstico Ecommerce Efficiency',
+      summary:
+        'Evaluación integral del negocio digital: qué lo frena, dónde están las oportunidades y qué priorizar.',
+      solves:
+        'Falta de visibilidad sobre dónde se frena la venta, dónde se pierde tiempo operativo y qué priorizar primero.',
+      includes: [
+        'Relevamiento punta a punta del negocio: canales, catálogo, operación e indicadores',
+        'Mapa de lo que frena el crecimiento y de las oportunidades de mayor impacto',
+        'Hoja de ruta priorizada de transformación',
+      ],
+      outcome:
+        'Un plan concreto para decidir con criterio antes de invertir tiempo o recursos.',
+    },
+    {
+      code: 'B',
+      title: 'Transformación e Implementación',
+      summary:
+        'Acompañamiento para llevar el plan a la operación real: procesos, canales, datos y tecnología.',
+      solves:
+        'Operaciones manuales, canales desconectados, catálogo desordenado y decisiones sin indicadores.',
+      includes: [
+        'Rediseño de procesos comerciales y operativos',
+        'Integración de canales, indicadores y automatizaciones con propósito',
+        'Implementación adaptada al equipo y a las herramientas del negocio',
+      ],
+      outcome:
+        'Un negocio más ágil, predecible y preparado para sostener mayor volumen.',
+    },
+    {
+      code: 'C',
+      title: 'Acompañamiento Estratégico',
+      summary:
+        'Seguimiento de indicadores y criterio estratégico para negocios en crecimiento.',
+      solves:
+        'Decisiones periódicas sin información, desvíos que se detectan tarde y áreas que no se coordinan.',
+      includes: [
+        'Sesiones periódicas de seguimiento comercial y operativo',
+        'Lectura continua de indicadores y detección temprana de desvíos',
+        'Criterio para nuevas iniciativas, canales y tecnología',
+      ],
+      outcome:
+        'Eficiencia sostenida en el tiempo, con alguien que conoce tu negocio a fondo.',
+    },
+  ] as ServiceLine[],
 };
 
 export const ABOUT_CONTENT = {
-  eyebrow: 'Sobre mí',
-  title: 'Detrás de cada proceso, hay una oportunidad de mejora.',
+  eyebrow: 'Quién está detrás',
+  title: 'La cara visible de Ecommerce Efficiency',
   paragraphs: [
-    'Soy Cris Correa, profesional de Comercio Electrónico, con experiencia en retail, ecommerce y desarrollo comercial digital.',
-    'A lo largo de mi recorrido profesional trabajé en entornos de operación y comercio digital, conectando necesidades comerciales, procesos, tecnología y análisis de información.',
-    'Me interesa entender cómo funcionan los negocios, identificar oportunidades y encontrar soluciones que permitan trabajar mejor.',
-    'Actualmente enfoco mi desarrollo profesional en ecommerce, operaciones digitales, inteligencia artificial, automatización y análisis de datos.',
+    'Soy Cristian Correa.',
+    'Soy profesional de comercio y operaciones digitales, con experiencia en retail, ecommerce, marketplaces, experiencia del cliente, catalogación, indicadores y desarrollo comercial digital.',
+    'Mi experiencia combina la mirada comercial con el conocimiento de los procesos que hacen posible una operación digital. De ahí nace CC Ecommerce Efficiency: un método para entender cada negocio, identificar qué frena su crecimiento y transformarlo.',
   ],
-  highlights: [
-    { label: 'Enfoque', value: 'Negocio, Procesos y Tecnología' },
-    { label: 'Ámbito', value: 'Retail y Comercio Digital' },
-    { label: 'Ejes actuales', value: 'Ecommerce, Datos y Automatización' },
+  axes: [
+    'Retail & Ecommerce',
+    'Marketplaces & Canales',
+    'Operaciones & Catalogación',
+    'Indicadores & Experiencia del Cliente',
   ],
 };
 
-export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
-  {
-    id: 'cencosud',
-    company: 'Cencosud Argentina',
-    period: '2020 – Actualidad',
-    roleLabel: 'Referente comercial · Desarrollo Comercial Digital',
-    description:
-      'Experiencia en ecommerce y retail. Desarrollo en operaciones digitales, coordinación operativa y desarrollo comercial digital. Actualmente, referente comercial para Desarrollo Comercial Digital.',
-    current: true,
-  },
-  {
-    id: 'walmart',
-    company: 'Walmart Argentina',
-    period: '2018 – 2020',
-    roleLabel: 'Comercio Electrónico · Área Mercado Libre',
-    description:
-      'Experiencia en el área de Mercado Libre, vinculada al comercio electrónico.',
-  },
-];
-
-export const EDUCATION_ITEMS = [
-  {
-    title: 'Técnico Universitario en Comercio Electrónico — UNPAZ',
-    category: 'Formación Universitaria',
-  },
-  {
-    title: 'Google AI Professional Certificate',
-    category: 'Certificación',
-  },
-  {
-    title:
-      'Formación en inteligencia artificial, automatización, análisis de datos y soluciones digitales',
-    category: 'Formación Continua',
-  },
-];
-
-export const TOOLS_AND_SKILLS = [
-  'Tiendanube (Afiliado)',
-  'VTEX',
-  'Janis',
-  'Power BI',
-  'Looker Studio',
-  'Excel',
-  'MicroStrategy',
-  'Power Automate',
-  'Inteligencia artificial',
-  'Analítica digital',
-];
-
-export const WORK_PILLARS: PillarItem[] = [
-  {
-    number: '01',
-    title: 'Consultoría Ecommerce, Páginas Web y Tiendas Online',
-    description:
-      'Consultoría estratégica de comercio electrónico, desarrollo de páginas web y armado de tiendas online en Tiendanube (afiliado oficial) para mejorar la experiencia de compra y las ventas.',
-    topics: [
-      'Consultoría de ecommerce y comercio electrónico',
-      'Desarrollo de páginas web y sitios comerciales',
-      'Armado y optimización de tiendas en Tiendanube',
-      'Catalogación, experiencia de usuario y diseño responsive',
-      'Canales digitales, conversión y desarrollo comercial',
-    ],
-  },
-  {
-    number: '02',
-    title: 'Operaciones y Procesos',
-    description:
-      'Análisis y mejora de procesos para lograr operaciones más organizadas, eficientes y sostenibles.',
-    topics: [
-      'Diagnóstico operativo',
-      'Optimización de procesos',
-      'Procedimientos',
-      'Organización de tareas',
-      'Experiencia del cliente',
-    ],
-  },
-  {
-    number: '03',
-    title: 'Inteligencia Artificial y Automatización',
-    description:
-      'Aplicación de nuevas tecnologías para simplificar tareas, automatizar procesos y desarrollar nuevas soluciones.',
-    topics: [
-      'Inteligencia artificial aplicada',
-      'Automatización de tareas',
-      'Flujos de trabajo',
-      'Herramientas digitales',
-      'Soluciones personalizadas',
-    ],
-  },
-  {
-    number: '04',
-    title: 'Datos y Toma de Decisiones',
-    description:
-      'Transformación de información en conocimiento útil para entender el negocio y detectar oportunidades.',
-    topics: [
-      'Indicadores comerciales',
-      'Dashboards',
-      'Análisis de información',
-      'Seguimiento de resultados',
-      'Inteligencia de negocios',
-    ],
-  },
-];
-
-export const METHODOLOGY_STAGES: MethodologyStage[] = [
-  {
-    number: '01',
-    title: 'Diagnóstico',
-    description:
-      'Entendemos el negocio, escuchamos necesidades e identificamos oportunidades de mejora.',
-  },
-  {
-    number: '02',
-    title: 'Estrategia',
-    description:
-      'Definimos objetivos, prioridades y soluciones adecuadas.',
-  },
-  {
-    number: '03',
-    title: 'Implementación',
-    description:
-      'Llevamos las ideas a la práctica utilizando procesos, herramientas y tecnología.',
-  },
-  {
-    number: '04',
-    title: 'Medición y Mejora',
-    description:
-      'Analizamos resultados, detectamos nuevas oportunidades y optimizamos continuamente.',
-  },
-];
-
-export const PROJECT_CATEGORIES: Array<'Todos' | ProjectCategory> = [
-  'Todos',
-  'Ecommerce',
-  'Automatizaciones',
-  'Dashboards y análisis',
-  'Inteligencia artificial',
-  'Personales y colaborativos',
-];
-
-export const PROJECTS_PORTFOLIO: ProjectItem[] = [
-  {
-    id: 'case-ecommerce-tiendanube',
-    category: 'Ecommerce',
-    visualType: 'storefront',
-    clientType: 'Marca Retail · Tiendanube (Afiliado)',
-    name: 'Desarrollo de tienda online en Tiendanube y estrategia comercial',
-    problem:
-      'El negocio vendía únicamente por redes sociales y mensajes directos, con un catálogo desordenado, pauta sin atribución clara y fricción en la compra móvil.',
-    solution:
-      'Se implementó la tienda completa en Tiendanube con diseño responsive, estructura clara de categorías, catálogo optimizado, medios de pago/envío y seguimiento de campañas.',
-    tools: ['Tiendanube', 'Analítica digital', 'Excel'],
-    result:
-      'Canal online operativo las 24 hs con atribución directa de campañas, mejor conversión móvil y crecimiento sostenido de ventas mensuales.',
-    metrics: {
-      investment: '$ 400.000',
-      sales: '$ 1.680.000',
-      roas: '4.2x',
-      period: 'Campaña mensual',
-    },
-    highlights: [
-      'Configuración integral de Tiendanube con acompañamiento como afiliado oficial',
-      'Arquitectura de catálogo y filtros pensada para navegación en celular',
-      'Consultoría de ecommerce y medición de retorno sobre pauta digital',
-    ],
-  },
-  {
-    id: 'case-dashboard-powerbi',
-    category: 'Dashboards y análisis',
-    visualType: 'dashboard',
-    clientType: 'Dirección Comercial · PyME',
-    name: 'Tablero ejecutivo de inversión, ventas, margen y stock',
-    problem:
-      'El equipo comercial demoraba más de 6 horas semanales consolidando planillas de inversión publicitaria, facturación y stock sin visibilidad real de rentabilidad.',
-    solution:
-      'Se modelaron las fuentes comerciales, de pauta y de stock en Power BI con actualización automática, alertas visuales de quiebre y lectura diaria de ROAS por categoría.',
-    tools: ['Power BI', 'MicroStrategy', 'Excel'],
-    result:
-      'Reducción del 80% en tiempo de armado de reportes y reasignación de pauta hacia las líneas de producto con mayor retorno.',
-    metrics: {
-      investment: '$ 950.000',
-      sales: '$ 4.845.000',
-      roas: '5.1x',
-      period: 'Operación mensual',
-    },
-    highlights: [
-      'Vista diaria por canal, campaña, sucursal y familia de producto',
-      'Semáforo automático de cobertura de stock, margen neto y ROAS',
-      'Adopción directa en reuniones semanales de seguimiento comercial',
-    ],
-  },
-  {
-    id: 'case-automatizacion-pedidos',
-    category: 'Automatizaciones',
-    visualType: 'automation',
-    clientType: 'Operaciones · Omnicanalidad',
-    name: 'Automatización de alertas de pedidos demorados y cierre diario',
-    problem:
-      'Los desvíos en preparación y despacho se detectaban tarde al final del día, impactando la experiencia de entrega y la carga del equipo de soporte.',
-    solution:
-      'Se implementó un flujo automático que monitorea estados de pedidos, notifica desvíos por umbral horario y genera el resumen operativo al cierre.',
-    tools: ['Power Automate', 'Janis', 'Excel'],
-    result:
-      'Respuesta operativa anticipada ante pedidos trabados y eliminación de controles manuales repetitivos.',
-    highlights: [
-      'Monitoreo automático por ventanas horarias de despacho',
-      'Envío programado de alertas con responsable asignado',
-      'Registro histórico de incidencias para mejora continua',
-    ],
-  },
-  {
-    id: 'case-marketplace-looker',
-    category: 'Dashboards y análisis',
-    visualType: 'marketplace',
-    clientType: 'Canal Marketplace · Marca Propia',
-    name: 'Panel unificado de inversión, ventas y ROAS en canales digitales',
-    problem:
-      'Faltaba claridad para comparar inversión en anuncios, rentabilidad neta, costos logísticos y retorno entre tienda propia y publicaciones en Mercado Libre.',
-    solution:
-      'Se integraron métricas de inversión, publicaciones, reputación, tiempos de despacho y comisiones en un tablero interactivo en Looker Studio.',
-    tools: ['Looker Studio', 'Analítica digital', 'Excel'],
-    result:
-      'Visibilidad real del ROAS y del margen neto por canal, optimizando el presupuesto hacia publicaciones de mayor rentabilidad.',
-    metrics: {
-      investment: '$ 650.000',
-      sales: '$ 2.990.000',
-      roas: '4.6x',
-      period: 'Mix multicanal',
-    },
-    highlights: [
-      'Comparativa en tiempo real de inversión, ventas y ROAS por canal',
-      'Seguimiento de preguntas sin responder y tiempos de despacho',
-      'Ranking de publicaciones por margen neto y rotación',
-    ],
-  },
-  {
-    id: 'case-ia-postventa',
-    category: 'Inteligencia artificial',
-    visualType: 'assistant',
-    clientType: 'Atención & Postventa Digital',
-    name: 'Asistente de clasificación de consultas y respuestas operativas',
-    problem:
-      'El alto volumen de consultas repetitivas sobre estado de envío, cambios y facturación saturaba el canal de atención en fechas comerciales.',
-    solution:
-      'Se diseñó un flujo asistido que clasifica el motivo del contacto, extrae el número de pedido y sugiere respuestas validadas según políticas vigentes.',
-    tools: ['Inteligencia artificial', 'Power Automate', 'Janis'],
-    result:
-      'Reducción sensible en el tiempo de primera respuesta manteniendo supervisión humana en casos complejos.',
-    highlights: [
-      'Categorización automática por tipo de incidencia',
-      'Borradores claros conectados al estado real del pedido',
-      'Base de conocimiento centralizada para el equipo',
-    ],
-  },
-  {
-    id: 'case-webapp-emprendedores',
-    category: 'Personales y colaborativos',
-    visualType: 'webapp',
-    clientType: 'Proyecto Web · Emprendedores',
-    name: 'Plataforma web de seguimiento de presupuestos y pedidos a medida',
-    problem:
-      'Un estudio comercial gestionaba presupuestos, señas y fechas de entrega por mensajes sueltos, perdiendo trazabilidad con clientes.',
-    solution:
-      'Se desarrolló una aplicación web liviana con panel de estados, catálogo configurable, alertas de seguimiento y enlace directo a WhatsApp.',
-    tools: ['Desarrollo web', 'React', 'Automatización'],
-    result:
-      'Orden integral del proceso comercial desde la consulta inicial hasta la entrega final.',
-    highlights: [
-      'Interfaz rápida pensada para celular y escritorio',
-      'Vista clara de estados para el cliente y el equipo',
-      'Integración directa con WhatsApp para seguimiento ágil',
-    ],
-  },
-];
-
-export const CONTENT_TOPICS: Array<'Todos' | ContentTopic> = [
-  'Todos',
-  'Ecommerce',
-  'Transformación digital',
-  'Operaciones',
-  'Inteligencia artificial',
-  'Automatización',
-  'Desarrollo profesional',
-];
-
-export const KNOWLEDGE_POSTS: ContentPost[] = [
-  {
-    id: 'post-ecommerce',
-    platform: 'LinkedIn',
-    topic: 'Ecommerce',
-    title: 'Comercio electrónico más allá del catálogo: operación, datos y experiencia',
-    excerpt:
-      'Por qué vender online no depende solo del diseño de la tienda, sino de cómo se conectan el stock, los precios y la entrega.',
-    url: 'https://www.linkedin.com/in/cristian-correa-48520a184',
-    formatLabel: 'Artículo en LinkedIn',
-  },
-  {
-    id: 'post-operaciones',
-    platform: 'LinkedIn',
-    topic: 'Operaciones',
-    title: 'Ordenar los procesos antes de sumar herramientas nuevas',
-    excerpt:
-      'Cómo un buen diagnóstico operativo evita digitalizar el desorden y permite que la tecnología genere mejoras reales.',
-    url: 'https://www.linkedin.com/in/cristian-correa-48520a184',
-    formatLabel: 'Publicación en LinkedIn',
-  },
-  {
-    id: 'post-ia',
-    platform: 'Instagram',
-    topic: 'Inteligencia artificial',
-    title: 'Usos concretos de nuevas tecnologías en el día a día del negocio',
-    excerpt:
-      'Casos simples para ahorrar tiempo operativo, clasificar información y mejorar la toma de decisiones sin exageraciones.',
-    url: 'https://www.instagram.com/criscorrea.ok/',
-    formatLabel: 'Carrusel en Instagram',
-  },
-  {
-    id: 'post-automatizacion',
-    platform: 'LinkedIn',
-    topic: 'Automatización',
-    title: 'Detectar tareas repetitivas para liberar tiempo de análisis y criterio',
-    excerpt:
-      'Cómo identificar reportes manuales y circuitos de control que pueden resolverse con flujos automáticos simples.',
-    url: 'https://www.linkedin.com/in/cristian-correa-48520a184',
-    formatLabel: 'Nota en LinkedIn',
-  },
-  {
-    id: 'post-transformacion',
-    platform: 'Instagram',
-    topic: 'Transformación digital',
-    title: 'Conectar negocio, procesos y tecnología en operaciones reales',
-    excerpt:
-      'Claves prácticas para implementar mejoras digitales que los equipos puedan adoptar y sostener en el tiempo.',
-    url: 'https://www.instagram.com/criscorrea.ok/',
-    formatLabel: 'Post en Instagram',
-  },
-  {
-    id: 'post-desarrollo',
-    platform: 'LinkedIn',
-    topic: 'Desarrollo profesional',
-    title: 'Construir un perfil híbrido entre negocio, operación y tecnología',
-    excerpt:
-      'Aprendizajes de combinar experiencia comercial en retail con herramientas de datos, automatización y desarrollo.',
-    url: 'https://www.linkedin.com/in/cristian-correa-48520a184',
-    formatLabel: 'Reflexión en LinkedIn',
-  },
-];
+export const CONTACT_CONTENT = {
+  eyebrow: 'Contacto comercial',
+  title: 'Contame qué está frenando tu negocio',
+  lead: 'Contame cómo funciona hoy tu negocio y qué desafíos estás enfrentando. El primer paso es un diagnóstico: entender dónde están las oportunidades reales de mejora.',
+  submitLabel: 'Solicitar diagnóstico',
+};

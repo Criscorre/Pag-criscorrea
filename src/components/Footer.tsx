@@ -10,12 +10,16 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-inner">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <div className="brand-mark" style={{ fontSize: '1rem' }}>
-            <span className="brand-name">{SITE_CONFIG.brandName}</span>
-          </div>
-          <p style={{ fontSize: '0.85rem', color: '#9fb0c2' }}>
-            {SITE_CONFIG.centralConcept}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 360 }}>
+          <a href="#inicio" className="brand-mark" aria-label={`${SITE_CONFIG.brandName} — Inicio`}>
+            <img
+              src="/logo-cris-correa.png"
+              alt={SITE_CONFIG.brandName}
+              className="brand-logo-img footer-logo"
+            />
+          </a>
+          <p style={{ fontSize: '0.84rem', color: '#9fb0c2', lineHeight: 1.5 }}>
+            {SITE_CONFIG.guidingConcept}
           </p>
         </div>
 

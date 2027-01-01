@@ -94,7 +94,7 @@ export function ChatAssistant() {
   };
 
   const mailtoConsultHref = `mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent(
-    'Consulta desde el sitio web — Cris Correa',
+    'Solicitud de diagnóstico ecommerce — Cris Correa',
   )}`;
 
   return (
@@ -110,7 +110,7 @@ export function ChatAssistant() {
               <span className="chatbot-status-dot" aria-hidden="true" />
               <div>
                 <div className="chatbot-title">Asistente de {SITE_CONFIG.brandName}</div>
-                <div className="chatbot-subtitle">Info de servicios, casos y consultas</div>
+                <div className="chatbot-subtitle">Eficiencia y operaciones ecommerce</div>
               </div>
             </div>
 
@@ -156,7 +156,7 @@ export function ChatAssistant() {
                         className="chatbot-derive-btn primary"
                         onClick={handleGoToContactForm}
                       >
-                        <span>Formulario de consultas</span>
+                        <span>Solicitar diagnóstico</span>
                         <ArrowDownRight size={13} />
                       </button>
                       <a href={mailtoConsultHref} className="chatbot-derive-btn">
@@ -191,7 +191,7 @@ export function ChatAssistant() {
               ref={inputRef}
               type="text"
               className="chatbot-input"
-              placeholder="Preguntá sobre ecommerce, Tiendanube, casos..."
+              placeholder="Preguntá sobre metodología, servicios o diagnóstico..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
               aria-label="Escribí tu consulta para el asistente"
